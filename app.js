@@ -43,3 +43,19 @@ document.querySelector("#taskForm").addEventListener("submit",e=>{
 document.querySelector("#clearTasks").addEventListener("click",()=>{tasks=[];save()});
 render();
 if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+// AgentOS Backend Connection
+const AGENTOS_API = "https://agentos-api.atuldubey0013.workers.dev";
+
+async function testAgentOSBackend() {
+  try {
+    const response = await fetch(`${AGENTOS_API}/health`);
+    const data = await response.json();
+    console.log("AgentOS Backend:", data);
+    return data;
+  } catch (error) {
+    console.error("AgentOS Connection Error:", error);
+    return null;
+  }
+}
+
+window.testAgentOSBackend = testAgentOSBackend;
